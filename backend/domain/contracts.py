@@ -63,3 +63,22 @@ class QuotaPlan(Input):
 
 class Reservation(Input):
     sleeves: int = Field(ge=0, le=7200)
+
+
+class Stocktake(Input):
+    work_on: date
+    minutes_into_shift: int = Field(ge=1, le=720)
+    counted_sleeves: int = Field(ge=0, le=7200)
+
+
+class StationSupplement(Input):
+    station_id: int = Field(gt=0)
+    sleeves: int = Field(gt=0, le=7200)
+
+
+class SupplementRequest(Stocktake):
+    allocations: list[StationSupplement] = Field(default_factory=list, max_length=50)
+
+
+class SupplementSlot(Input):
+    sleeves: int = Field(ge=0, le=7200)

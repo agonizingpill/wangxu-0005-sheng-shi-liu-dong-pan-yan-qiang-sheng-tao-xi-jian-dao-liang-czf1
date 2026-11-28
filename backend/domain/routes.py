@@ -1,8 +1,8 @@
 """Public API for tour laundry preparation."""
 from fastapi import APIRouter
 
-from domain import booking_routes, calendar_routes, forecast_routes
+from domain import booking_routes, calendar_routes, forecast_routes, supplement_routes
 
 router = APIRouter()
-for service in (calendar_routes, forecast_routes, booking_routes):
+for service in (calendar_routes, forecast_routes, booking_routes, supplement_routes):
     router.include_router(service.router)
